@@ -1,19 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { services } from "@/lib/content";
 import { useCarousel } from "../Carousel";
+import { useNearViewport, useReducedMotion, useWebGL } from "../../three/hooks";
+import type { Pointer } from "../../three/PhotoTransition";
+
+const PhotoTransition = dynamic(() => import("../../three/PhotoTransition"), { ssr: false });
+const PHOTOS = services.map((service) => service.image);
 
 const SLIDE_MS = 5500;
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 export default function HeroRight() {
   const count = services.length;
-  const { index, prev, goTo, next, swipe, slideClass, style } =
+  const { index, prev, dir, goTo, next, swipe, slideClass, style } =
     useCarousel(count);
+  const frame = useRef<HTMLDivElement>(null);
+  const pointer = useRef<Pointer>({ x: 0.5, y: 0.5, inside: false });
+  const reduced = useReducedMotion();
+  const supported = useWebGL();
+  const { near, visible } = useNearViewport(frame);
   const [paused, setPaused] = useState(false);
   const upcoming = (index + 1) % count;
   // The card's previous image stays underneath while the new one fades in.
@@ -28,7 +39,18 @@ export default function HeroRight() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}>
       <div
-        className="group/carousel relative h-[92svh] max-h-225 min-h-150 overflow-hidden bg-neutral-900 lg:aspect-4/5 lg:h-auto lg:max-h-none lg:min-h-0 lg:rounded-2xl lg:shadow-2xl lg:shadow-foreground/10"
+        ref={frame}
+        onPointerMove={(e) => {
+          if (e.pointerType !== "mouse") return;
+          const rect = e.currentTarget.getBoundingClientRect();
+          pointer.current = {
+            x: (e.clientX - rect.left) / rect.width,
+            y: 1 - (e.clientY - rect.top) / rect.height,
+            inside: true,
+          };
+        }}
+        onPointerLeave={() => (pointer.current.inside = false)}
+        className="group/carousel relative isolate h-[92svh] max-h-225 min-h-150 overflow-hidden bg-neutral-900 lg:aspect-4/5 lg:h-auto lg:max-h-none lg:min-h-0 lg:rounded-2xl lg:shadow-2xl lg:shadow-foreground/10"
         aria-roledescription="carousel"
         aria-label="Our services"
         {...swipe}>
@@ -55,7 +77,29 @@ export default function HeroRight() {
                     : "scale-105 duration-1000",
                 )}
               />
-              <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/45 to-black/30 lg:from-black/85 lg:via-black/50 lg:to-transparent" />
+            </div>
+          );
+        })}
+
+        {/* Takes over from the images above once its textures are ready. */}
+        {supported && !reduced && near && (
+          <div className="pointer-events-none absolute inset-0 z-[21]">
+            <PhotoTransition
+              images={PHOTOS}
+              index={index}
+              direction={dir}
+              pointer={pointer}
+              active={visible}
+            />
+          </div>
+        )}
+
+        <div className="pointer-events-none absolute inset-0 z-[22] bg-linear-to-t from-black/90 via-black/45 to-black/30 lg:from-black/85 lg:via-black/50 lg:to-transparent" />
+
+        {services.map((service, i) => {
+          const active = i === index;
+          return (
+            <div key={service.title} aria-hidden={!active} className="pointer-events-none absolute inset-0 z-[23]">
               <p
                 className={cn(
                   "absolute top-6 right-4 left-4 truncate text-xs font-medium tracking-[0.2em] text-white/80 uppercase transition-[opacity,transform] duration-700 sm:left-6 lg:hidden",

@@ -1,5 +1,6 @@
 import React from "react";
-import { navLinks, site } from "@/lib/content";
+import { site } from "@/lib/content";
+import NavLinks from "./NavLinks";
 import MobileMenu from "./MobileMenu";
 
 export default function Navbar() {
@@ -10,15 +11,7 @@ export default function Navbar() {
           {site.name}
           <span className="text-accent">.</span>
         </a>
-        <ul className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className="transition-colors hover:text-foreground">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <NavLinks />
         <MobileMenu />
       </nav>
       {/* Fills left to right as you read down the page. */}

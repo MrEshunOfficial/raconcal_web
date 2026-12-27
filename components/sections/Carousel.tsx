@@ -44,7 +44,7 @@ export function useCarousel(count: number, { fadeOut = false } = {}) {
 
   const style = { "--carousel-dir": dir } as React.CSSProperties;
 
-  return { index, prev, goTo, next, back, swipe, slideClass, style };
+  return { index, prev, dir, goTo, next, back, swipe, slideClass, style };
 }
 
 // Prev/next buttons pinned to the left and right edges, vertically centred.

@@ -18,6 +18,7 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { securityServices, services, supplies } from "@/lib/content";
+import Tilt from "./Tilt";
 import { CornerFrame, RevealWords, rise, useInView } from "./Reveal";
 
 const icons = {
@@ -64,10 +65,8 @@ function Interiors() {
         return (
           <article
             key={service.title}
-            className={cn(
-              "scroll-reveal group overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-xl hover:shadow-foreground/5",
-              i === 0 && "lg:row-span-2 lg:flex lg:flex-col",
-            )}>
+            className={cn("scroll-reveal flex", i === 0 && "lg:row-span-2")}>
+            <Tilt className="group flex w-full flex-col overflow-hidden rounded-2xl border bg-card hover:shadow-xl hover:shadow-foreground/10">
             <div
               className={cn(
                 "relative aspect-4/3 overflow-hidden",
@@ -88,6 +87,7 @@ function Interiors() {
               </div>
               <p className="text-sm text-muted-foreground">{service.summary}</p>
             </div>
+            </Tilt>
           </article>
         );
       })}
@@ -101,16 +101,16 @@ function Security() {
       {securityServices.map((service) => {
         const Icon = icons[service.icon];
         return (
-          <article
-            key={service.title}
-            className="scroll-reveal flex flex-col gap-6 rounded-2xl bg-secondary p-5">
-            <span className="flex size-11 items-center justify-center rounded-full bg-background">
+          <article key={service.title} className="scroll-reveal flex">
+            <Tilt className="group flex w-full flex-col gap-6 rounded-2xl bg-secondary p-5">
+            <span className="flex size-11 items-center justify-center rounded-full bg-background transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
               <Icon className="size-5" />
             </span>
             <div className="flex flex-col gap-1">
               <h3 className="font-medium">{service.title}</h3>
               <p className="text-sm text-muted-foreground">{service.summary}</p>
             </div>
+            </Tilt>
           </article>
         );
       })}
