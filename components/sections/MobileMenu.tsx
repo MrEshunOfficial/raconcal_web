@@ -33,10 +33,13 @@ export default function MobileMenu() {
       {open && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full z-40 flex h-[calc(100dvh-4rem)] flex-col gap-2 border-t bg-background px-4 pt-6 pb-8">
+          className="absolute inset-x-0 top-full z-40 flex h-[calc(100dvh-4rem)] flex-col gap-2 border-t bg-background px-4 pt-6 pb-8 animate-in fade-in slide-in-from-top-4 duration-300 motion-reduce:animate-none">
           <ul className="flex flex-col">
-            {navLinks.map((link) => (
-              <li key={link.href}>
+            {navLinks.map((link, i) => (
+              <li
+                key={link.href}
+                style={{ animationDelay: `${i * 60}ms` }}
+                className="animate-in fade-in slide-in-from-left-6 fill-mode-both duration-500 motion-reduce:animate-none">
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}

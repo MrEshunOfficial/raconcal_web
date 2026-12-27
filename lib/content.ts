@@ -17,6 +17,7 @@ export const site = {
 };
 
 export const navLinks = [
+  { href: "#build", label: "The build" },
   { href: "#about", label: "About" },
   { href: "#services", label: "Services" },
   { href: "#projects", label: "Projects" },
@@ -27,6 +28,22 @@ export const stats = [
   { value: "5+", label: "Years" },
   { value: "100+", label: "Projects" },
   { value: "13", label: "Services" },
+];
+
+// The stages of the 3D room. `photo` stands in where 3D isn't available.
+export const buildStages = [
+  { label: "Shell", title: "Bare shell", text: "Blockwork, slab, ducts and conduit. This is where we start.", photo: `${IMG}/process-ceiling-opening.jpg` },
+  { label: "Frame", title: "Steel framing", text: "Hangers and channels set the ceiling level and carry everything that follows.", photo: `${IMG}/process-ceiling-framing.jpg` },
+  { label: "Boards", title: "Boards & finish", text: "Ceiling boards close over the services, joints are treated and walls painted.", photo: `${IMG}/process-ceiling-boarding.jpg` },
+  { label: "Light", title: "Cove & LED lighting", text: "Cove strips, downlights and a pendant. Try the light colours.", photo: `${IMG}/office-stepped-ceiling-01.jpg` },
+  { label: "Fit-out", title: "Cladding & glazing", text: "Floor, a clad feature wall and an aluminium-framed glass partition.", photo: `${IMG}/feature-wall-oval-niches.jpg` },
+  { label: "Secure", title: "Locked in", text: "CCTV watching the room and access control on the door.", photo: `${IMG}/office-cove-ceiling-window-view.jpg` },
+];
+
+export const lightTones = [
+  { label: "Warm", color: "#ffc27a" },
+  { label: "Neutral", color: "#fff1dc" },
+  { label: "Cool", color: "#cfe3ff" },
 ];
 
 // Tall photos only: the About banner shows each one full-height beside the text.

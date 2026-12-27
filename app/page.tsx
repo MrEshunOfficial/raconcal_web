@@ -1,4 +1,5 @@
 import AboutUsParent from "@/components/sections/about-us/AboutUsParent";
+import BuildExperience from "@/components/sections/BuildExperience";
 import CurrentProject from "@/components/sections/CurrentProject";
 import FooterSection from "@/components/sections/FooterSection";
 import HeroSection from "@/components/sections/HeroParent";
@@ -12,6 +13,7 @@ export default function page() {
       <Navbar />
       <main>
         <HeroSection />
+        <BuildExperience />
         <AboutUsParent />
         <OurServices />
         <CurrentProject />
